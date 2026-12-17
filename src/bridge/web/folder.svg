@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 98" fill="none">
+<defs><linearGradient id="a" x2=".8" y2="1"><stop stop-color="#a3eed9"/><stop offset="1" stop-color="#59c5b0"/></linearGradient><linearGradient id="b" x2=".7" y2="1"><stop stop-color="#e9ecff"/><stop offset="1" stop-color="#a8b4ff"/></linearGradient></defs>
+<ellipse cx="70" cy="85" rx="47" ry="5" fill="#e4f5f0"/>
+<path d="M30 72 26 32q0-8 8-8h23l8 8h37q7 0 7 8v37H35Z" fill="#36b29e"/>
+<g transform="rotate(10 82 44)"><rect x="63" y="13" rx="5" width="39" height="55" fill="url(#b)" stroke="#8a9ce9"/><path d="m66 40 11-12 6 7 7-9 9 14Z" fill="#fff"/></g>
+<g transform="rotate(-9 61 49)"><rect x="42" y="19" rx="5" width="38" height="46" fill="white" stroke="#bdded7"/><path d="M50 29h15m-15 6h22" stroke="#9ed9ce" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M32 45q0-6 7-6h70q7 0 6 7l-5 29q-1 7-9 7H41q-7 0-8-7z" fill="url(#a)" stroke="#59bca6"/>
+<path d="M16 21q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8" fill="#b5b1fa"/><path d="M119 13q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7" fill="#77d5b9"/>
+<circle cx="71" cy="60" r="10" fill="white" opacity=".8"/><path d="M71 55v10m-5-5h10" stroke="#4fb19d" stroke-linecap="round" stroke-width="2.4"/>
+</svg>

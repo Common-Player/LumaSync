@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 210" fill="none">
+<defs>
+<linearGradient id="glass" x2=".81" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9f4ff"/></linearGradient>
+<linearGradient id="body" x2=".6" y2="1"><stop stop-color="#d8fff8"/><stop offset="1" stop-color="#8fcbc9"/></linearGradient>
+<linearGradient id="a" x1=".1" y1=".1" x2=".85" y2="1"><stop stop-color="#59d5bb"/><stop offset=".52" stop-color="#20b49e"/><stop offset="1" stop-color="#028476"/></linearGradient>
+<linearGradient id="b" x1=".3" y1="0" x2=".8" y2="1"><stop stop-color="#abaaff"/><stop offset="1" stop-color="#7974ce"/></linearGradient>
+<linearGradient id="base" x2="1" y2=".2"><stop stop-color="#80c0c1"/><stop offset=".51" stop-color="#addfdb"/><stop offset=".52" stop-color="#75b9b7"/><stop offset="1" stop-color="#a6ccc7"/></linearGradient>
+<linearGradient id="screen" x2="1" y2=".8"><stop stop-color="#3b7775"/><stop offset="1" stop-color="#145955"/></linearGradient>
+<filter id="shadow" x="-50%" y="-50%" width="220%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<path id="star" d="M0-10 Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10"/>
+</defs>
+
+
+
+<ellipse cx="197" cy="120" rx="162" ry="48" transform="rotate(-11 197 120)" stroke="#73c9b4" stroke-width="1.7" stroke-dasharray="3 6"/>
+<ellipse cx="160" cy="169" rx="99" ry="15" fill="#188976" opacity=".18" filter="url(#shadow)"/>
+<ellipse cx="267" cy="160" rx="48" ry="12" fill="#377e8c" opacity=".22" filter="url(#shadow)"/>
+<!-- laptop -->
+<path d="M58 137 178 161 240 144 239 150 Q238 154 230 157 L151 184Q143 186 135 184L65 151 Q57 148 58 137Z" fill="url(#base)"/>
+<path d="M59 138 162 110 239 143 Q243 147 231 150L151 178Q143 181 133 177L61 144Q55 141 59 138" fill="url(#glass)" stroke="#fff"/>
+<path d="m80 139 83-21 46 20-79 25z" fill="#a7d2d2"/>
+<path d="m90 144 83-22m-72 27 83-22m-72 27 83-22m-72 27 83-23m-112 0 48 23m-33-27 47 23m-33-27 47 23m-33-27 47 23m-33-26 47 22" stroke="#ecfcfa" stroke-width="2"/>
+<path d="m142 164 28-9 13 6-29 9z" fill="#d1eeec"/>
+<path d="M60 137 45 58Q43 48 54 46l89-15q7-1 10 8l15 73-4 6z" fill="url(#body)" stroke="#89c6bd"/>
+<path d="M64 139 49 57q-1-7 7-9l87-15q8-2 10 6l16 77z" fill="url(#screen)"/>
+<path d="m69 131-14-75 91-17 16 72z" fill="url(#glass)"/>
+<path d="m55 56 91-17 2 10-91 17Z" fill="#cfefec"/>
+<path d="m61 60 12-2.2" stroke="#64afa8" stroke-width="2.6" stroke-linecap="round" stroke-dasharray=".1 5.3"/>
+<g transform="matrix(.95 -.19 .20 .96 76 79)">
+<path d="M0 5Q0 0 5 0h17l7 6h28q5 0 5 5v30H0Z" fill="#058474"/>
+<path d="M5 10h49v22H5Z" fill="white"/>
+<rect x="1" y="14" width="64" height="31" rx="5" fill="url(#a)"/>
+<path d="M28 28h10m0 0-4-4m4 8H28l4 4" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>
+</g>
+<!-- phone -->
+<g transform="translate(262 62) skewY(-11) rotate(9)">
+<rect x="-5" y="-1" width="60" height="110" rx="11" fill="#68a5a9"/>
+<rect width="58" height="109" rx="10" fill="url(#screen)" stroke="#467f82"/>
+<rect x="4" y="4" width="50" height="100" rx="7" fill="url(#glass)"/>
+<rect x="21" y="7" width="16" height="3.5" rx="2" fill="#447876"/>
+<rect x="11" y="24" width="36" height="33" rx="6" fill="url(#b)"/>
+<circle cx="21" cy="34" r="3.5" fill="#fff"/>
+<path d="m14 52 9-10 5 5 7-10 9 15Z" fill="white" opacity=".86"/>
+<path d="M15 68h27M15 76h18" stroke="#c9dedf" stroke-width="4" stroke-linecap="round"/>
+<path d="M22 99h14" stroke="#9dbdbc" stroke-width="2.3" stroke-linecap="round"/>
+</g>
+<!-- transfer medallion -->
+<circle cx="202" cy="78" r="33" fill="#168e81" opacity=".24" filter="url(#shadow)"/>
+<circle cx="202" cy="71" r="32" fill="url(#a)" stroke="white" stroke-width="4"/>
+<path d="M186 71a16 16 0 0 1 29-9l2 3m-1-10 1 10-10-1m11 8a16 16 0 0 1-29 9l-2-3m1 10-1-10 10 1" stroke="white" stroke-width="3.9" stroke-linecap="round" stroke-linejoin="round"/>
+<use href="#star" x="165" y="22" fill="#3cbea5"/><use href="#star" x="319" y="41" fill="#88a8ff"/><use href="#star" x="76" y="172" fill="#6ab9ab"/>
+<circle cx="338" cy="123" r="4.5" fill="#96a5ec" stroke="white" stroke-width="2"/><circle cx="41" cy="111" r="4" fill="#20b29c" stroke="white" stroke-width="2"/>
+</svg>

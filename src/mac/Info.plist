@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleDisplayName</key><string>轻同步</string>
+    <key>CFBundleName</key><string>LumaSync</string>
+    <key>CFBundleIdentifier</key><string>app.lumasync.desktop</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleExecutable</key><string>LumaSync</string>
+    <key>CFBundleIconFile</key><string>icon.icns</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleVersion</key><string>4</string>
+    <key>CFBundleShortVersionString</key><string>0.3.1</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSLocalNetworkUsageDescription</key><string>查找你授权的附近设备，并在这些设备之间同步文件。</string>
+    <key>NSDocumentsFolderUsageDescription</key><string>同步你在“文稿”中选择的文件夹。</string>
+    <key>NSDownloadsFolderUsageDescription</key><string>同步你在“下载”中选择的文件夹。</string>
+    <key>NSDesktopFolderUsageDescription</key><string>同步你在桌面上选择的文件夹。</string>
+    <key>NSRemovableVolumesUsageDescription</key><string>同步你在外接磁盘上选择的文件夹。</string>
+    <key>NSNetworkVolumesUsageDescription</key><string>同步你在网络卷上选择的文件夹。</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>127.0.0.1</key>
+            <dict><key>NSExceptionAllowsInsecureHTTPLoads</key><true/></dict>
+        </dict>
+    </dict>
+</dict>
+</plist>
