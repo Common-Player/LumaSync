@@ -10,8 +10,9 @@
     <key>CFBundleExecutable</key><string>LumaSync</string>
     <key>CFBundleIconFile</key><string>icon.icns</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-    <key>CFBundleVersion</key><string>4</string>
+    <key>CFBundleVersion</key><string>5</string>
     <key>CFBundleShortVersionString</key><string>0.3.1</string>
+    <key>LSUIElement</key><true/>
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>NSHighResolutionCapable</key><true/>

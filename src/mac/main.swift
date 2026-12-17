@@ -1,6 +1,16 @@
 import AppKit
 import WebKit
 
+private let showDockIconKey = "showDockIcon"
+
+private final class SyncWindow: NSWindow {
+    override func miniaturize(_ sender: Any?) {
+        // In menu bar mode, avoid leaving a window thumbnail in the Dock.
+        if NSApp.activationPolicy() == .accessory { orderOut(sender) }
+        else { super.miniaturize(sender) }
+    }
+}
+
 // Keep the write end open for the entire session. On normal exit or a crash,
 // EOF tells the bridge to shut down only the engine it launched.
 private final class Service {
@@ -86,8 +96,8 @@ private final class Delegate: NSObject, NSApplicationDelegate, WKNavigationDeleg
         let screen = NSScreen.main?.visibleFrame.size ?? NSSize(width: 1200, height: 860)
         let rect = NSRect(x: 0, y: 0, width: min(1060, screen.width - 48),
                            height: min(760, screen.height - 70))
-        window = NSWindow(contentRect: rect, styleMask: [.titled, .closable, .resizable, .miniaturizable],
-                          backing: .buffered, defer: false)
+        window = SyncWindow(contentRect: rect, styleMask: [.titled, .closable, .resizable, .miniaturizable],
+                            backing: .buffered, defer: false)
         window.title = "轻同步"
         window.contentMinSize = NSSize(width: 380, height: 500)
         window.tabbingMode = .disallowed
@@ -164,13 +174,39 @@ private final class Delegate: NSObject, NSApplicationDelegate, WKNavigationDeleg
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let icon = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: "轻同步")
         icon?.isTemplate = true
-        status.button?.image = icon
+        status.button?.image = icon ?? NSApp.applicationIconImage
         status.button?.toolTip = "轻同步"
         let actions = NSMenu()
         item(actions, "显示轻同步", #selector(showWindow))
+        let dockItem = actions.addItem(withTitle: "在 Dock 中显示图标",
+                                       action: #selector(toggleDockIcon(_:)), keyEquivalent: "")
+        dockItem.target = self
+        dockItem.state = NSApp.activationPolicy() == .regular ? .on : .off
+        actions.addItem(.separator())
+        item(actions, "关于轻同步", #selector(NSApplication.orderFrontStandardAboutPanel(_:)))
+        item(actions, "开源许可", #selector(notices))
         actions.addItem(.separator())
         item(actions, "退出轻同步", #selector(NSApplication.terminate(_:)), "q")
         status.menu = actions
+    }
+
+    @objc private func toggleDockIcon(_ sender: NSMenuItem) {
+        let show = NSApp.activationPolicy() != .regular
+        let minimized = window.isMiniaturized
+        let visible = window.isVisible && !minimized && !NSApp.isHidden
+        guard NSApp.setActivationPolicy(show ? .regular : .accessory) else {
+            NSSound.beep()
+            return
+        }
+        UserDefaults.standard.set(show, forKey: showDockIconKey)
+        sender.state = show ? .on : .off
+        if !show && minimized {
+            window.deminiaturize(nil)
+            window.orderOut(nil)
+        }
+        if visible {
+            DispatchQueue.main.async { [weak self] in self?.showWindow() }
+        }
     }
 
     @objc private func notices() {
@@ -180,6 +216,7 @@ private final class Delegate: NSObject, NSApplicationDelegate, WKNavigationDeleg
     }
 
     @objc private func showWindow() {
+        if NSApp.isHidden { NSApp.unhide(nil) }
         if window.isMiniaturized { window.deminiaturize(nil) }
         window.makeKeyAndOrderFront(nil)
         if #available(macOS 14, *) { NSApp.activate() }
@@ -332,6 +369,6 @@ private final class Delegate: NSObject, NSApplicationDelegate, WKNavigationDeleg
 
 private let app = NSApplication.shared
 private let delegate = Delegate()
-app.setActivationPolicy(.regular)
+app.setActivationPolicy(UserDefaults.standard.bool(forKey: showDockIconKey) ? .regular : .accessory)
 app.delegate = delegate
 app.run()
